@@ -3,9 +3,25 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FRAGRANCE_NOTES, findMatchingPerfumes, Perfume } from '@/data/perfumes';
-import { Sparkles, Heart, Star } from 'lucide-react';
+import { Sparkles, Heart, Star, Store } from 'lucide-react';
+
+// Import perfume images
+import perfume1 from '@/assets/perfume-1.jpg';
+import perfume2 from '@/assets/perfume-2.jpg';
+import perfume3 from '@/assets/perfume-3.jpg';
+import perfume4 from '@/assets/perfume-4.jpg';
+import perfume5 from '@/assets/perfume-5.jpg';
 
 interface ScentPaletteFinderProps {}
+
+// Array of perfume images to rotate through
+const perfumeImages = [perfume1, perfume2, perfume3, perfume4, perfume5];
+
+// Function to get consistent image for each perfume based on its ID
+const getPerfumeImage = (perfumeId: string): string => {
+  const index = perfumeId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % perfumeImages.length;
+  return perfumeImages[index];
+};
 
 export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
   const [selectedNotes, setSelectedNotes] = useState<string[]>([]);
@@ -39,6 +55,10 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
       <div className="min-h-screen bg-gradient-primary px-4 py-12">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-3 mb-4 animate-fade-in">
+              <Store className="h-6 w-6 text-gold" />
+              <h3 className="text-xl md:text-2xl font-bold text-gold">lalashop</h3>
+            </div>
             <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4">
               Seus Perfumes Ideais
             </h1>
@@ -68,26 +88,34 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
               const matchingNotesList = perfume.notes.filter(note => selectedNotes.includes(note));
               
               return (
-                <Card key={perfume.id} className="bg-gradient-card border-gold/20 shadow-card hover:shadow-gold transition-all duration-300 animate-fade-in" 
+                <Card key={perfume.id} className="bg-gradient-card border-gold/20 shadow-card hover:shadow-gold transition-all duration-300 animate-fade-in overflow-hidden" 
                       style={{animationDelay: `${index * 0.1}s`}}>
-                  <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <CardTitle className="text-gold text-lg mb-1">{perfume.name}</CardTitle>
-                        <p className="text-gold-light text-sm">{perfume.brand} • {perfume.size}</p>
-                        <div className="flex items-center gap-2 mt-2">
-                          <Badge variant="outline" className="border-gold/30 text-gold-light text-xs">
-                            {perfume.gender}
-                          </Badge>
-                          <Badge variant="outline" className="border-gold/30 text-gold-light text-xs">
-                            {perfume.type}
-                          </Badge>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1 text-gold">
-                        {Array.from({length: matchingNotesCount}).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-current" />
-                        ))}
+                  {/* Perfume Image */}
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={getPerfumeImage(perfume.id)} 
+                      alt={`Perfume ${perfume.name}`}
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute top-4 right-4 flex items-center gap-1 text-gold bg-black/50 px-2 py-1 rounded-full">
+                      {Array.from({length: matchingNotesCount}).map((_, i) => (
+                        <Star key={i} className="h-3 w-3 fill-current" />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <CardHeader className="pb-3">
+                    <div>
+                      <CardTitle className="text-gold text-lg mb-1">{perfume.name}</CardTitle>
+                      <p className="text-gold-light text-sm">{perfume.brand} • {perfume.size}</p>
+                      <div className="flex items-center gap-2 mt-2">
+                        <Badge variant="outline" className="border-gold/30 text-gold-light text-xs">
+                          {perfume.gender}
+                        </Badge>
+                        <Badge variant="outline" className="border-gold/30 text-gold-light text-xs">
+                          {perfume.type}
+                        </Badge>
                       </div>
                     </div>
                   </CardHeader>
@@ -144,13 +172,17 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
     <div className="min-h-screen bg-gradient-primary px-4 py-12">
       <div className="max-w-4xl mx-auto text-center">
         <div className="mb-12">
+          <div className="flex items-center justify-center gap-3 mb-6 animate-fade-in">
+            <Store className="h-8 w-8 text-gold" />
+            <h2 className="text-2xl md:text-3xl font-bold text-gold">lalashop</h2>
+          </div>
           <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4 animate-fade-in">
             Scent Palette Finder
           </h1>
-          <p className="text-gold-light text-lg mb-2 animate-fade-in" style={{animationDelay: '0.2s'}}>
+          <p className="text-gold-light text-lg mb-2 animate-fade-in" style={{animationDelay: "0.2s"}}>
             Descubra o perfume perfeito para você
           </p>
-          <p className="text-muted-foreground animate-fade-in" style={{animationDelay: '0.4s'}}>
+          <p className="text-muted-foreground animate-fade-in" style={{animationDelay: "0.4s"}}>
             Selecione exatamente 5 notas olfativas que mais te agradam
           </p>
         </div>
