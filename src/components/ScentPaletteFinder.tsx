@@ -1,0 +1,227 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { FRAGRANCE_NOTES, findMatchingPerfumes, Perfume } from '@/data/perfumes';
+import { Sparkles, Heart, Star } from 'lucide-react';
+
+interface ScentPaletteFinderProps {}
+
+export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
+  const [selectedNotes, setSelectedNotes] = useState<string[]>([]);
+  const [matchingPerfumes, setMatchingPerfumes] = useState<Perfume[]>([]);
+  const [showResults, setShowResults] = useState(false);
+
+  const toggleNote = (note: string) => {
+    if (selectedNotes.includes(note)) {
+      setSelectedNotes(selectedNotes.filter(n => n !== note));
+    } else if (selectedNotes.length < 5) {
+      setSelectedNotes([...selectedNotes, note]);
+    }
+  };
+
+  const findMyPerfume = () => {
+    if (selectedNotes.length === 5) {
+      const matches = findMatchingPerfumes(selectedNotes);
+      setMatchingPerfumes(matches);
+      setShowResults(true);
+    }
+  };
+
+  const resetSelection = () => {
+    setSelectedNotes([]);
+    setMatchingPerfumes([]);
+    setShowResults(false);
+  };
+
+  if (showResults) {
+    return (
+      <div className="min-h-screen bg-gradient-primary px-4 py-12">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4">
+              Seus Perfumes Ideais
+            </h1>
+            <p className="text-gold-light text-lg mb-8">
+              Encontramos {matchingPerfumes.length} perfumes perfeitos para você
+            </p>
+            <Button onClick={resetSelection} variant="outline" className="border-gold text-gold hover:bg-gold hover:text-black">
+              <Sparkles className="mr-2 h-4 w-4" />
+              Nova Busca
+            </Button>
+          </div>
+
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold text-gold mb-4">Suas notas selecionadas:</h3>
+            <div className="flex flex-wrap gap-2">
+              {selectedNotes.map((note) => (
+                <Badge key={note} className="bg-gold text-black px-3 py-1">
+                  {note}
+                </Badge>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {matchingPerfumes.map((perfume, index) => {
+              const matchingNotesCount = perfume.notes.filter(note => selectedNotes.includes(note)).length;
+              const matchingNotesList = perfume.notes.filter(note => selectedNotes.includes(note));
+              
+              return (
+                <Card key={perfume.id} className="bg-gradient-card border-gold/20 shadow-card hover:shadow-gold transition-all duration-300 animate-fade-in" 
+                      style={{animationDelay: `${index * 0.1}s`}}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="text-gold text-lg mb-1">{perfume.name}</CardTitle>
+                        <p className="text-gold-light text-sm">{perfume.brand} • {perfume.size}</p>
+                        <div className="flex items-center gap-2 mt-2">
+                          <Badge variant="outline" className="border-gold/30 text-gold-light text-xs">
+                            {perfume.gender}
+                          </Badge>
+                          <Badge variant="outline" className="border-gold/30 text-gold-light text-xs">
+                            {perfume.type}
+                          </Badge>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 text-gold">
+                        {Array.from({length: matchingNotesCount}).map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-current" />
+                        ))}
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div>
+                        <p className="text-gold-light text-sm mb-2">Notas que combinam:</p>
+                        <div className="flex flex-wrap gap-1">
+                          {matchingNotesList.map((note) => (
+                            <Badge key={note} className="bg-gold/20 text-gold text-xs px-2 py-1">
+                              <Heart className="mr-1 h-3 w-3 fill-current" />
+                              {note}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <p className="text-gold-light text-sm mb-2">Outras notas:</p>
+                        <div className="flex flex-wrap gap-1">
+                          {perfume.notes.filter(note => !selectedNotes.includes(note)).map((note) => (
+                            <Badge key={note} variant="outline" className="border-gold/20 text-gold-light text-xs px-2 py-1">
+                              {note}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          {matchingPerfumes.length === 0 && (
+            <Card className="bg-gradient-card border-gold/20 shadow-card text-center py-12">
+              <CardContent>
+                <Sparkles className="h-16 w-16 text-gold mx-auto mb-4" />
+                <h3 className="text-xl font-semibold text-gold mb-2">Nenhum perfume encontrado</h3>
+                <p className="text-gold-light mb-4">
+                  Infelizmente não encontramos perfumes com pelo menos 2 das notas selecionadas.
+                </p>
+                <Button onClick={resetSelection} className="bg-gradient-gold text-black hover:opacity-90">
+                  Tentar Novamente
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-primary px-4 py-12">
+      <div className="max-w-4xl mx-auto text-center">
+        <div className="mb-12">
+          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4 animate-fade-in">
+            Scent Palette Finder
+          </h1>
+          <p className="text-gold-light text-lg mb-2 animate-fade-in" style={{animationDelay: '0.2s'}}>
+            Descubra o perfume perfeito para você
+          </p>
+          <p className="text-muted-foreground animate-fade-in" style={{animationDelay: '0.4s'}}>
+            Selecione exatamente 5 notas olfativas que mais te agradam
+          </p>
+        </div>
+
+        <Card className="bg-gradient-card border-gold/20 shadow-luxury mb-8 animate-fade-in" style={{animationDelay: '0.6s'}}>
+          <CardHeader>
+            <CardTitle className="text-gold flex items-center justify-center gap-2">
+              <Sparkles className="h-5 w-5" />
+              Escolha suas 5 notas favoritas ({selectedNotes.length}/5)
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {FRAGRANCE_NOTES.map((note) => {
+                const isSelected = selectedNotes.includes(note);
+                const canSelect = selectedNotes.length < 5 || isSelected;
+                
+                return (
+                  <Button
+                    key={note}
+                    variant={isSelected ? "default" : "outline"}
+                    className={`
+                      ${isSelected 
+                        ? 'bg-gradient-gold text-black shadow-gold animate-glow' 
+                        : canSelect 
+                          ? 'border-gold/30 text-gold hover:border-gold hover:bg-gold/10' 
+                          : 'border-muted/20 text-muted-foreground opacity-50 cursor-not-allowed'
+                      }
+                      transition-all duration-300
+                    `}
+                    onClick={() => toggleNote(note)}
+                    disabled={!canSelect}
+                  >
+                    {note}
+                  </Button>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+
+        {selectedNotes.length > 0 && (
+          <Card className="bg-gradient-card border-gold/20 shadow-card mb-8 animate-fade-in">
+            <CardContent className="pt-6">
+              <h3 className="text-gold mb-4">Notas selecionadas:</h3>
+              <div className="flex flex-wrap gap-2 justify-center">
+                {selectedNotes.map((note) => (
+                  <Badge key={note} className="bg-gold text-black px-3 py-1 cursor-pointer hover:opacity-80" onClick={() => toggleNote(note)}>
+                    {note} ✕
+                  </Badge>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        <Button
+          onClick={findMyPerfume}
+          disabled={selectedNotes.length !== 5}
+          className={`
+            px-8 py-3 text-lg font-semibold transition-all duration-300
+            ${selectedNotes.length === 5 
+              ? 'bg-gradient-gold text-black hover:opacity-90 shadow-gold animate-glow' 
+              : 'bg-muted text-muted-foreground cursor-not-allowed'
+            }
+          `}
+        >
+          <Sparkles className="mr-2 h-5 w-5" />
+          {selectedNotes.length === 5 ? 'Encontrar Meu Perfume' : `Selecione ${5 - selectedNotes.length} notas`}
+        </Button>
+      </div>
+    </div>
+  );
+}
