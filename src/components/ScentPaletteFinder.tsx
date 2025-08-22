@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FRAGRANCE_NOTES, findMatchingPerfumes, Perfume } from '@/data/perfumes';
-import { Sparkles, Heart, Star, Store } from 'lucide-react';
+import { Sparkles, Heart, Star, Store, User, Users } from 'lucide-react';
 
 // Import perfume images
 import perfume1 from '@/assets/perfume-1.jpg';
@@ -24,6 +24,7 @@ const getPerfumeImage = (perfumeId: string): string => {
 };
 
 export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
+  const [selectedGender, setSelectedGender] = useState<string>('');
   const [selectedNotes, setSelectedNotes] = useState<string[]>([]);
   const [matchingPerfumes, setMatchingPerfumes] = useState<Perfume[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -38,13 +39,14 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
 
   const findMyPerfume = () => {
     if (selectedNotes.length === 5) {
-      const matches = findMatchingPerfumes(selectedNotes);
+      const matches = findMatchingPerfumes(selectedNotes, selectedGender);
       setMatchingPerfumes(matches);
       setShowResults(true);
     }
   };
 
   const resetSelection = () => {
+    setSelectedGender('');
     setSelectedNotes([]);
     setMatchingPerfumes([]);
     setShowResults(false);
@@ -65,10 +67,16 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
             <p className="text-gold-light text-lg mb-8">
               Encontramos {matchingPerfumes.length} perfumes perfeitos para você
             </p>
-            <Button onClick={resetSelection} variant="outline" className="border-gold text-gold hover:bg-gold hover:text-black">
-              <Sparkles className="mr-2 h-4 w-4" />
-              Nova Busca
-            </Button>
+            <div className="flex gap-4 justify-center">
+              <Button onClick={() => setShowResults(false)} variant="outline" className="border-gold text-gold hover:bg-gold hover:text-black">
+                <Sparkles className="mr-2 h-4 w-4" />
+                Alterar Notas
+              </Button>
+              <Button onClick={resetSelection} variant="outline" className="border-gold text-gold hover:bg-gold hover:text-black">
+                <User className="mr-2 h-4 w-4" />
+                Trocar Gênero
+              </Button>
+            </div>
           </div>
 
           <div className="mb-8">
@@ -168,6 +176,70 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
     );
   }
 
+  // Gender selection screen
+  if (!selectedGender) {
+    return (
+      <div className="min-h-screen bg-gradient-primary px-4 py-12">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="mb-12">
+            <div className="flex items-center justify-center gap-3 mb-6 animate-fade-in">
+              <Store className="h-8 w-8 text-gold" />
+              <h2 className="text-2xl md:text-3xl font-bold text-gold">lalashop</h2>
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4 animate-fade-in">
+              Scent Palette Finder
+            </h1>
+            <p className="text-gold-light text-lg mb-2 animate-fade-in" style={{animationDelay: "0.2s"}}>
+              Primeiro, escolha o tipo de perfume
+            </p>
+            <p className="text-muted-foreground animate-fade-in" style={{animationDelay: "0.4s"}}>
+              Selecione entre perfumes masculinos, femininos ou todos
+            </p>
+          </div>
+
+          <Card className="bg-gradient-card border-gold/20 shadow-luxury mb-8 animate-fade-in" style={{animationDelay: '0.6s'}}>
+            <CardHeader>
+              <CardTitle className="text-gold flex items-center justify-center gap-2">
+                <Users className="h-5 w-5" />
+                Escolha o gênero dos perfumes
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-2xl mx-auto">
+                <Button
+                  onClick={() => setSelectedGender('masculino')}
+                  className="h-24 bg-gradient-card border-2 border-gold/30 text-gold hover:border-gold hover:bg-gold/10 transition-all duration-300 flex flex-col items-center gap-2"
+                  variant="outline"
+                >
+                  <User className="h-8 w-8" />
+                  <span className="text-lg font-semibold">Masculino</span>
+                </Button>
+
+                <Button
+                  onClick={() => setSelectedGender('feminino')}
+                  className="h-24 bg-gradient-card border-2 border-gold/30 text-gold hover:border-gold hover:bg-gold/10 transition-all duration-300 flex flex-col items-center gap-2"
+                  variant="outline"
+                >
+                  <Heart className="h-8 w-8" />
+                  <span className="text-lg font-semibold">Feminino</span>
+                </Button>
+
+                <Button
+                  onClick={() => setSelectedGender('todos')}
+                  className="h-24 bg-gradient-card border-2 border-gold/30 text-gold hover:border-gold hover:bg-gold/10 transition-all duration-300 flex flex-col items-center gap-2"
+                  variant="outline"
+                >
+                  <Users className="h-8 w-8" />
+                  <span className="text-lg font-semibold">Todos</span>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-primary px-4 py-12">
       <div className="max-w-4xl mx-auto text-center">
@@ -179,6 +251,19 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
           <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4 animate-fade-in">
             Scent Palette Finder
           </h1>
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <Badge className="bg-gold text-black px-3 py-1 capitalize">
+              {selectedGender === 'todos' ? 'Todos os perfumes' : `Perfumes ${selectedGender}s`}
+            </Badge>
+            <Button 
+              onClick={() => setSelectedGender('')} 
+              variant="ghost" 
+              size="sm"
+              className="text-gold-light hover:text-gold"
+            >
+              Alterar
+            </Button>
+          </div>
           <p className="text-gold-light text-lg mb-2 animate-fade-in" style={{animationDelay: "0.2s"}}>
             Descubra o perfume perfeito para você
           </p>

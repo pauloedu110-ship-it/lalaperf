@@ -370,8 +370,15 @@ export const PERFUME_DATABASE: Perfume[] = [
   }
 ];
 
-export function findMatchingPerfumes(selectedNotes: string[]): Perfume[] {
+export function findMatchingPerfumes(selectedNotes: string[], selectedGender?: string): Perfume[] {
   return PERFUME_DATABASE.filter(perfume => {
+    // Filter by gender if specified
+    if (selectedGender && selectedGender !== 'todos') {
+      if (perfume.gender !== selectedGender && perfume.gender !== 'unissex') {
+        return false;
+      }
+    }
+    
     const matches = perfume.notes.filter(note => selectedNotes.includes(note));
     return matches.length >= 2;
   }).sort((a, b) => {
