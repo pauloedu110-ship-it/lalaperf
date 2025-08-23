@@ -6,6 +6,7 @@ export interface Perfume {
   gender: 'masculino' | 'feminino' | 'unissex';
   type: 'EDP' | 'EDT' | 'Spray Corporal' | 'Hidratante';
   notes: string[];
+  imageUrl: string;
 }
 
 export const FRAGRANCE_NOTES = [
@@ -24,7 +25,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'unissex',
     type: 'EDP',
-    notes: ['Rosa', 'Oud', 'Âmbar', 'Almíscar', 'Açafrão']
+    notes: ['Rosa', 'Oud', 'Âmbar', 'Almíscar', 'Açafrão'],
+    imageUrl: 'https://m.media-amazon.com/images/I/51nb4KjVfiL.jpg'
   },
   {
     id: 'afnan-9-dive',
@@ -33,7 +35,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Notas Aquáticas', 'Bergamota', 'Âmbar', 'Madeira', 'Almíscar']
+    notes: ['Notas Aquáticas', 'Bergamota', 'Âmbar', 'Madeira', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&h=600&fit=crop'
   },
   {
     id: 'asad-preto-100ml',
@@ -42,7 +45,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Oud', 'Couro', 'Tabaco', 'Âmbar', 'Especiarias']
+    notes: ['Oud', 'Couro', 'Tabaco', 'Âmbar', 'Especiarias'],
+    imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=600&fit=crop'
   },
   {
     id: 'asad-bourbon',
@@ -51,7 +55,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Vanilla', 'Âmbar', 'Madeira', 'Especiarias', 'Tabaco']
+    notes: ['Vanilla', 'Âmbar', 'Madeira', 'Especiarias', 'Tabaco'],
+    imageUrl: 'https://images.unsplash.com/photo-1594736797933-d0cce2c6b421?w=400&h=600&fit=crop'
   },
   {
     id: 'asad-preto-30ml',
@@ -60,7 +65,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '30ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Oud', 'Couro', 'Tabaco', 'Âmbar', 'Especiarias']
+    notes: ['Oud', 'Couro', 'Tabaco', 'Âmbar', 'Especiarias'],
+    imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=600&fit=crop'
   },
   {
     id: 'asad-spray-corporal',
@@ -69,7 +75,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '200ML',
     gender: 'masculino',
     type: 'Spray Corporal',
-    notes: ['Almíscar', 'Madeira', 'Frutas Cítricas', 'Lavanda']
+    notes: ['Almíscar', 'Madeira', 'Frutas Cítricas', 'Lavanda'],
+    imageUrl: 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=400&h=600&fit=crop'
   },
   {
     id: 'art-of-universe',
@@ -78,7 +85,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Âmbar', 'Vanilla', 'Oud', 'Especiarias', 'Madeira']
+    notes: ['Âmbar', 'Vanilla', 'Oud', 'Especiarias', 'Madeira'],
+    imageUrl: 'https://tripletraders.com/cdn/shop/products/63707b20b778ce7bf81c7f29_300x300.png'
   },
   {
     id: 'alpine-homme-sport-30ml',
@@ -87,7 +95,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '30ML',
     gender: 'masculino',
     type: 'EDT',
-    notes: ['Frutas Cítricas', 'Notas Aquáticas', 'Madeira', 'Almíscar']
+    notes: ['Frutas Cítricas', 'Notas Aquáticas', 'Madeira', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1565375492082-e0f54c11e6e7?w=400&h=600&fit=crop'
   },
   {
     id: 'alpine-homme-sport-100ml',
@@ -96,7 +105,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDT',
-    notes: ['Frutas Cítricas', 'Notas Aquáticas', 'Madeira', 'Almíscar']
+    notes: ['Frutas Cítricas', 'Notas Aquáticas', 'Madeira', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1565375492082-e0f54c11e6e7?w=400&h=600&fit=crop'
   },
   {
     id: 'ameerati-gold',
@@ -105,7 +115,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'unissex',
     type: 'EDP',
-    notes: ['Oud', 'Âmbar', 'Rosa', 'Açafrão', 'Madeira']
+    notes: ['Oud', 'Âmbar', 'Rosa', 'Açafrão', 'Madeira'],
+    imageUrl: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=600&fit=crop'
   },
   {
     id: 'attar-al-wesal',
@@ -114,7 +125,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'unissex',
     type: 'EDP',
-    notes: ['Oud', 'Rosa', 'Almíscar', 'Âmbar', 'Incenso']
+    notes: ['Oud', 'Rosa', 'Almíscar', 'Âmbar', 'Incenso'],
+    imageUrl: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=400&h=600&fit=crop'
   },
   {
     id: 'al-noble-safeer',
@@ -123,7 +135,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Oud', 'Sândalo', 'Âmbar', 'Especiarias', 'Madeira']
+    notes: ['Oud', 'Sândalo', 'Âmbar', 'Especiarias', 'Madeira'],
+    imageUrl: 'https://images.unsplash.com/photo-1594736797933-d0cce2c6b421?w=400&h=600&fit=crop'
   },
   {
     id: 'ameerati-asdaaf-red',
@@ -132,7 +145,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'unissex',
     type: 'EDP',
-    notes: ['Rosa', 'Frutas Vermelhas', 'Âmbar', 'Vanilla', 'Almíscar']
+    notes: ['Rosa', 'Frutas Vermelhas', 'Âmbar', 'Vanilla', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1603116592886-e4b07651f572?w=400&h=600&fit=crop'
   },
   {
     id: 'badee-al-oud',
@@ -141,7 +155,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Oud', 'Âmbar', 'Couro', 'Especiarias', 'Sândalo']
+    notes: ['Oud', 'Âmbar', 'Couro', 'Especiarias', 'Sândalo'],
+    imageUrl: 'https://images.unsplash.com/photo-1585386059149-b2d8b2cd099e?w=400&h=600&fit=crop'
   },
   {
     id: 'bareeq-al-dhahab',
@@ -150,7 +165,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Oud', 'Âmbar', 'Açafrão', 'Rosa', 'Madeira']
+    notes: ['Oud', 'Âmbar', 'Açafrão', 'Rosa', 'Madeira'],
+    imageUrl: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=600&fit=crop'
   },
   {
     id: 'club-de-nuit-intense',
@@ -159,7 +175,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Bergamota', 'Patchouli', 'Âmbar', 'Vanilla', 'Almíscar']
+    notes: ['Bergamota', 'Patchouli', 'Âmbar', 'Vanilla', 'Almíscar'],
+    imageUrl: 'https://armaf.com/cdn/shop/files/75.png'
   },
   {
     id: 'como-moiselle',
@@ -168,7 +185,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Jasmim', 'Patchouli', 'Vanilla', 'Almíscar']
+    notes: ['Rosa', 'Jasmim', 'Patchouli', 'Vanilla', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59d32?w=400&h=600&fit=crop'
   },
   {
     id: 'durrat-at-aroos',
@@ -177,7 +195,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '85ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Flores Brancas', 'Âmbar', 'Almíscar', 'Vanilla']
+    notes: ['Rosa', 'Flores Brancas', 'Âmbar', 'Almíscar', 'Vanilla'],
+    imageUrl: 'https://images.unsplash.com/photo-1594736797933-d0cce2c6b421?w=400&h=600&fit=crop'
   },
   {
     id: 'fakhar-rose',
@@ -186,7 +205,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Oud', 'Âmbar', 'Almíscar', 'Açafrão']
+    notes: ['Rosa', 'Oud', 'Âmbar', 'Almíscar', 'Açafrão'],
+    imageUrl: 'https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&h=600&fit=crop'
   },
   {
     id: 'fakhar-gold',
@@ -195,7 +215,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'unissex',
     type: 'EDP',
-    notes: ['Oud', 'Âmbar', 'Especiarias', 'Rosa', 'Madeira']
+    notes: ['Oud', 'Âmbar', 'Especiarias', 'Rosa', 'Madeira'],
+    imageUrl: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=600&fit=crop'
   },
   {
     id: 'fakhar-preto',
@@ -204,7 +225,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Oud', 'Couro', 'Tabaco', 'Âmbar', 'Especiarias']
+    notes: ['Oud', 'Couro', 'Tabaco', 'Âmbar', 'Especiarias'],
+    imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=600&fit=crop'
   },
   {
     id: 'glacier-bold',
@@ -213,7 +235,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDT',
-    notes: ['Frutas Cítricas', 'Notas Aquáticas', 'Madeira', 'Almíscar', 'Âmbar']
+    notes: ['Frutas Cítricas', 'Notas Aquáticas', 'Madeira', 'Almíscar', 'Âmbar'],
+    imageUrl: 'https://images.unsplash.com/photo-1565375492082-e0f54c11e6e7?w=400&h=600&fit=crop'
   },
   {
     id: 'haya-lattafa',
@@ -222,7 +245,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Flores Brancas', 'Rosa', 'Vanilla', 'Âmbar', 'Almíscar']
+    notes: ['Flores Brancas', 'Rosa', 'Vanilla', 'Âmbar', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59d32?w=400&h=600&fit=crop'
   },
   {
     id: 'hidratante-angel',
@@ -231,7 +255,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '200ML',
     gender: 'feminino',
     type: 'Hidratante',
-    notes: ['Vanilla', 'Flores Brancas', 'Almíscar', 'Mel']
+    notes: ['Vanilla', 'Flores Brancas', 'Almíscar', 'Mel'],
+    imageUrl: 'https://images.unsplash.com/photo-1603116592886-e4b07651f572?w=400&h=600&fit=crop'
   },
   {
     id: 'mayar',
@@ -240,7 +265,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Jasmim', 'Âmbar', 'Vanilla', 'Almíscar']
+    notes: ['Rosa', 'Jasmim', 'Âmbar', 'Vanilla', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59d32?w=400&h=600&fit=crop'
   },
   {
     id: 'pink-eclipse',
@@ -249,7 +275,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Frutas Vermelhas', 'Vanilla', 'Almíscar', 'Âmbar']
+    notes: ['Rosa', 'Frutas Vermelhas', 'Vanilla', 'Almíscar', 'Âmbar'],
+    imageUrl: 'https://images.unsplash.com/photo-1603116592886-e4b07651f572?w=400&h=600&fit=crop'
   },
   {
     id: 'perseus-exclusif',
@@ -258,7 +285,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Âmbar', 'Vanilla', 'Oud', 'Especiarias', 'Madeira']
+    notes: ['Âmbar', 'Vanilla', 'Oud', 'Especiarias', 'Madeira'],
+    imageUrl: 'https://images.unsplash.com/photo-1594736797933-d0cce2c6b421?w=400&h=600&fit=crop'
   },
   {
     id: 'sabah-al-ward',
@@ -267,7 +295,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Flores Brancas', 'Âmbar', 'Almíscar', 'Vanilla']
+    notes: ['Rosa', 'Flores Brancas', 'Âmbar', 'Almíscar', 'Vanilla'],
+    imageUrl: 'https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&h=600&fit=crop'
   },
   {
     id: 'sultan-al-lail',
@@ -276,7 +305,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'masculino',
     type: 'EDP',
-    notes: ['Oud', 'Âmbar', 'Especiarias', 'Madeira', 'Incenso']
+    notes: ['Oud', 'Âmbar', 'Especiarias', 'Madeira', 'Incenso'],
+    imageUrl: 'https://images.unsplash.com/photo-1585386059149-b2d8b2cd099e?w=400&h=600&fit=crop'
   },
   {
     id: 'shagaf-al-ward',
@@ -285,7 +315,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'unissex',
     type: 'EDP',
-    notes: ['Rosa', 'Oud', 'Âmbar', 'Açafrão', 'Almíscar']
+    notes: ['Rosa', 'Oud', 'Âmbar', 'Açafrão', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=400&h=600&fit=crop'
   },
   {
     id: 'toro-pour-homme',
@@ -294,7 +325,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '30ML',
     gender: 'masculino',
     type: 'EDT',
-    notes: ['Bergamota', 'Lavanda', 'Âmbar', 'Madeira', 'Almíscar']
+    notes: ['Bergamota', 'Lavanda', 'Âmbar', 'Madeira', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=400&h=600&fit=crop'
   },
   {
     id: 'watani',
@@ -303,7 +335,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Jasmim', 'Âmbar', 'Vanilla', 'Almíscar']
+    notes: ['Rosa', 'Jasmim', 'Âmbar', 'Vanilla', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59d32?w=400&h=600&fit=crop'
   },
   {
     id: 'yara-rose-100ml',
@@ -312,7 +345,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Frutas Vermelhas', 'Vanilla', 'Almíscar', 'Âmbar']
+    notes: ['Rosa', 'Frutas Vermelhas', 'Vanilla', 'Almíscar', 'Âmbar'],
+    imageUrl: 'https://graceofmelanin.com/cdn/shop/products/il_fullxfull.3705430559_ssot_300x300.jpg'
   },
   {
     id: 'yara-moi-100ml',
@@ -321,7 +355,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Vanilla', 'Âmbar', 'Almíscar', 'Flores Brancas', 'Mel']
+    notes: ['Vanilla', 'Âmbar', 'Almíscar', 'Flores Brancas', 'Mel'],
+    imageUrl: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59d32?w=400&h=600&fit=crop'
   },
   {
     id: 'yara-tous-30ml',
@@ -330,7 +365,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '30ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Frutas Cítricas', 'Vanilla', 'Almíscar']
+    notes: ['Rosa', 'Frutas Cítricas', 'Vanilla', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1603116592886-e4b07651f572?w=400&h=600&fit=crop'
   },
   {
     id: 'yara-candy-30ml',
@@ -339,7 +375,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '30ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Vanilla', 'Chocolate', 'Âmbar', 'Almíscar', 'Mel']
+    notes: ['Vanilla', 'Chocolate', 'Âmbar', 'Almíscar', 'Mel'],
+    imageUrl: 'https://images.unsplash.com/photo-1603116592886-e4b07651f572?w=400&h=600&fit=crop'
   },
   {
     id: 'yara-rose-30ml',
@@ -348,7 +385,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '30ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Rosa', 'Frutas Vermelhas', 'Vanilla', 'Almíscar', 'Âmbar']
+    notes: ['Rosa', 'Frutas Vermelhas', 'Vanilla', 'Almíscar', 'Âmbar'],
+    imageUrl: 'https://graceofmelanin.com/cdn/shop/products/il_fullxfull.3705430559_ssot_300x300.jpg'
   },
   {
     id: 'yara-moi-30ml',
@@ -357,7 +395,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '30ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Vanilla', 'Âmbar', 'Almíscar', 'Flores Brancas', 'Mel']
+    notes: ['Vanilla', 'Âmbar', 'Almíscar', 'Flores Brancas', 'Mel'],
+    imageUrl: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59d32?w=400&h=600&fit=crop'
   },
   {
     id: 'souvenir-floral-bouquet',
@@ -366,7 +405,8 @@ export const PERFUME_DATABASE: Perfume[] = [
     size: '100ML',
     gender: 'feminino',
     type: 'EDP',
-    notes: ['Flores Brancas', 'Rosa', 'Jasmim', 'Vanilla', 'Almíscar']
+    notes: ['Flores Brancas', 'Rosa', 'Jasmim', 'Vanilla', 'Almíscar'],
+    imageUrl: 'https://images.unsplash.com/photo-1590736969955-71cc94901144?w=400&h=600&fit=crop'
   }
 ];
 

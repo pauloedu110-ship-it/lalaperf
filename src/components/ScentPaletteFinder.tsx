@@ -5,35 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { FRAGRANCE_NOTES, findMatchingPerfumes, Perfume } from '@/data/perfumes';
 import { Sparkles, Heart, Star, Store, User, Users } from 'lucide-react';
 
-// Import perfume images - real photos
-import ameeratAlArab from '@/assets/perfume-ameerat-al-arab.jpg';
-import clubDeNuit from '@/assets/perfume-club-de-nuit.jpg';
-import clubDeNuitLimited from '@/assets/perfume-club-de-nuit-limited.jpg';
-import khamrahLattafa from '@/assets/perfume-khamrah-lattafa.jpg';
-import yaraLattafa from '@/assets/perfume-yara-lattafa.jpg';
-import perfumeCollection1 from '@/assets/perfume-collection-1.jpg';
-import perfumeCollection2 from '@/assets/perfume-collection-2.jpg';
-import perfumeCollection3 from '@/assets/perfume-collection-3.jpg';
-
 interface ScentPaletteFinderProps {}
-
-// Array of real perfume images to rotate through
-const perfumeImages = [
-  ameeratAlArab,
-  clubDeNuit,
-  clubDeNuitLimited,
-  khamrahLattafa,
-  yaraLattafa,
-  perfumeCollection1,
-  perfumeCollection2,
-  perfumeCollection3
-];
-
-// Function to get consistent image for each perfume based on its ID
-const getPerfumeImage = (perfumeId: string): string => {
-  const index = perfumeId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % perfumeImages.length;
-  return perfumeImages[index];
-};
 
 export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
   const [selectedGender, setSelectedGender] = useState<string>('');
@@ -113,7 +85,7 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
                   {/* Perfume Image */}
                   <div className="relative h-48 overflow-hidden">
                     <img 
-                      src={getPerfumeImage(perfume.id)} 
+                      src={perfume.imageUrl} 
                       alt={`Perfume ${perfume.name}`}
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
                     />
