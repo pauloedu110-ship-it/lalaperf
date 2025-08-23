@@ -5,17 +5,29 @@ import { Badge } from '@/components/ui/badge';
 import { FRAGRANCE_NOTES, findMatchingPerfumes, Perfume } from '@/data/perfumes';
 import { Sparkles, Heart, Star, Store, User, Users } from 'lucide-react';
 
-// Import perfume images
-import perfume1 from '@/assets/perfume-1.jpg';
-import perfume2 from '@/assets/perfume-2.jpg';
-import perfume3 from '@/assets/perfume-3.jpg';
-import perfume4 from '@/assets/perfume-4.jpg';
-import perfume5 from '@/assets/perfume-5.jpg';
+// Import perfume images - real photos
+import ameeratAlArab from '@/assets/perfume-ameerat-al-arab.jpg';
+import clubDeNuit from '@/assets/perfume-club-de-nuit.jpg';
+import clubDeNuitLimited from '@/assets/perfume-club-de-nuit-limited.jpg';
+import khamrahLattafa from '@/assets/perfume-khamrah-lattafa.jpg';
+import yaraLattafa from '@/assets/perfume-yara-lattafa.jpg';
+import perfumeCollection1 from '@/assets/perfume-collection-1.jpg';
+import perfumeCollection2 from '@/assets/perfume-collection-2.jpg';
+import perfumeCollection3 from '@/assets/perfume-collection-3.jpg';
 
 interface ScentPaletteFinderProps {}
 
-// Array of perfume images to rotate through
-const perfumeImages = [perfume1, perfume2, perfume3, perfume4, perfume5];
+// Array of real perfume images to rotate through
+const perfumeImages = [
+  ameeratAlArab,
+  clubDeNuit,
+  clubDeNuitLimited,
+  khamrahLattafa,
+  yaraLattafa,
+  perfumeCollection1,
+  perfumeCollection2,
+  perfumeCollection3
+];
 
 // Function to get consistent image for each perfume based on its ID
 const getPerfumeImage = (perfumeId: string): string => {
