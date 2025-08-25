@@ -45,9 +45,9 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
               <Store className="h-6 w-6 text-gold" />
               <h3 className="text-xl md:text-2xl font-bold text-gold">lalashop</h3>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4">
-              Seus Perfumes Ideais
-            </h1>
+            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4 animate-fade-in">
+  Sinta-se único e sofisticado com fragrâncias exclusivas que refletem sua personalidade!
+</h1>
             <p className="text-gold-light text-lg mb-8">
               Encontramos {matchingPerfumes.length} perfumes perfeitos para você
             </p>
@@ -170,9 +170,7 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
               <Store className="h-8 w-8 text-gold" />
               <h2 className="text-2xl md:text-3xl font-bold text-gold">lalashop</h2>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4 animate-fade-in">
-              Scent Palette Finder
-            </h1>
+           
             <p className="text-gold-light text-lg mb-2 animate-fade-in" style={{animationDelay: "0.2s"}}>
               Primeiro, escolha o tipo de perfume
             </p>
@@ -230,10 +228,10 @@ export function ScentPaletteFinder({}: ScentPaletteFinderProps) {
         <div className="mb-12">
           <div className="flex items-center justify-center gap-3 mb-6 animate-fade-in">
             <Store className="h-8 w-8 text-gold" />
-            <h2 className="text-2xl md:text-3xl font-bold text-gold">lalashop</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gold">a</h2>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold bg-gradient-gold bg-clip-text text-transparent mb-4 animate-fade-in">
-            Scent Palette Finder
+            Sinta-se único e sofisticado com fragrâncias exclusivas que refletem sua personalidade!
           </h1>
           <div className="flex items-center justify-center gap-2 mb-4">
             <Badge className="bg-gold text-black px-3 py-1 capitalize">
